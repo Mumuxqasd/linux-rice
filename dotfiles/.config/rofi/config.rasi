@@ -1,0 +1,224 @@
+/***** Матовое стекло *****/
+configuration {
+    modi:                       "drun";
+    show-icons:                 true;
+    display-drun:               "󰀻 Приложения";
+    drun-display-format:        "{name}";
+    window-format:              "{w} · {c}";
+}
+
+/***** Palette *****/
+* {
+    font:                       "JetBrains Mono 11";
+
+    fg:                         #eff8f2ff;
+    fg-muted:                   #bacdc1ff;
+    accent:                     #a7e6b6ff;
+
+    glass:                      rgba(3, 8, 5, 0.58);
+    glass-deep:                 rgba(235, 255, 242, 0.11);
+    glass-soft:                 rgba(235, 255, 242, 0.06);
+
+    green-2:                    rgba(87, 190, 110, 0.27);
+    green-3:                    rgba(105, 207, 135, 0.30);
+    green-active:               rgba(105, 207, 135, 0.40);
+
+    urgent:                     rgba(93, 45, 45, 0.92);
+
+    background-color:           transparent;
+    text-color:                 @fg;
+}
+
+/***** Window *****/
+window {
+    transparency:               "real";
+    location:                   center;
+    anchor:                     center;
+    fullscreen:                 false;
+    width:                      400px;
+    border:                     0px;
+    border-radius:              24px;
+    padding:                    0px;
+    background-color:           @glass;
+    cursor:                     "default";
+}
+
+/***** Layout *****/
+mainbox {
+    enabled:                    true;
+    orientation:                vertical;
+    spacing:                    0px;
+    padding:                    16px;
+    background-color:           transparent;
+    children:                   [ "inputbar", "listbox" ];
+}
+
+/***** Search / top row *****/
+inputbar {
+    enabled:                    true;
+    orientation:                vertical;
+    spacing:                    10px;
+    padding:                    0px 0px 12px 0px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    children:                   [ "search", "mode-switcher" ];
+}
+
+search {
+    orientation:                horizontal;
+    children:                   [ "textbox-search", "entry" ];
+    border-radius:              15px;
+    background-color:           @glass-deep;
+}
+
+textbox-search {
+    str:                        "󰍉";
+    expand:                     false;
+    font:                       "MesloLGS NF 13";
+    padding:                    12px 0px 12px 14px;
+    text-color:                 @accent;
+}
+
+entry {
+    enabled:                    true;
+    expand:                     true;
+    padding:                    12px 14px;
+    border:                     0px;
+    border-radius:              8px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    placeholder:                "Поиск приложений...";
+    placeholder-color:          @fg-muted;
+    cursor:                     text;
+}
+
+mode-switcher {
+    enabled:                    true;
+    expand:                     false;
+    spacing:                    4px;
+    padding:                    3px;
+    border-radius:              14px;
+    background-color:           @glass-soft;
+    text-color:                 @fg-muted;
+}
+
+button {
+    padding:                    8px 12px;
+    border:                     0px;
+    border-radius:              11px;
+    background-color:           transparent;
+    text-color:                 @fg-muted;
+    cursor:                     pointer;
+}
+
+button selected {
+    background-color:           @green-2;
+    text-color:                 @accent;
+}
+
+/***** List container *****/
+listbox {
+    enabled:                    true;
+    orientation:                vertical;
+    spacing:                    10px;
+    padding:                    0px;
+    background-color:           transparent;
+    children:                   [ "message", "listview" ];
+}
+
+listview {
+    enabled:                    true;
+    columns:                    1;
+    lines:                      5;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+    layout:                     vertical;
+    reverse:                    false;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    5px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    border:                     0px;
+    cursor:                     "default";
+}
+
+/***** Строки приложений *****/
+element {
+    enabled:                    true;
+    orientation:                horizontal;
+    spacing:                    12px;
+    padding:                    9px 12px;
+    border:                     0px;
+    border-radius:              12px;
+    background-color:           transparent;
+    text-color:                 @fg;
+    cursor:                     pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color:           transparent;
+    text-color:                 @fg;
+}
+
+element normal.active,
+element alternate.active {
+    background-color:           transparent;
+    text-color:                 @fg;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    background-color:           @urgent;
+    text-color:                 @fg;
+}
+
+element selected.normal {
+    background-color:           @green-3;
+    text-color:                 @fg;
+}
+
+element selected.active {
+    background-color:           @green-active;
+    text-color:                 @fg;
+}
+
+element selected.urgent {
+    background-color:           @urgent;
+    text-color:                 @fg;
+}
+
+element-icon {
+    size:                       30px;
+    background-color:           transparent;
+    text-color:                 inherit;
+    cursor:                     inherit;
+}
+
+element-text {
+    enabled:                    true;
+    background-color:           transparent;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+    cursor:                     inherit;
+}
+
+/***** Messages *****/
+message {
+    enabled:                    true;
+    padding:                    0px 0px 10px 0px;
+    background-color:           transparent;
+}
+
+textbox {
+    padding:                    10px 14px;
+    border:                     0px;
+    border-radius:              14px;
+    background-color:           @glass-soft;
+    text-color:                 @fg-muted;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+}

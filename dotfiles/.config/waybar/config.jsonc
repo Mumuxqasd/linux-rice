@@ -1,0 +1,116 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 46,
+    "spacing": 1,
+
+    "modules-left": [
+        "custom/distro",
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "tray",
+        "custom/sys_hub",
+        "bluetooth",
+        "backlight",
+        "pulseaudio",
+        "hyprland/language"
+    ],
+
+    // Модуль Manjaro (запускает Rofi по клику)
+    "custom/distro": {
+        "format": "  ",
+        "tooltip": false,
+        "on-click": "pkill rofi || rofi -show drun"
+    },
+
+    // Воркспейсы специально под Hyprland
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+        "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+        "sort-by-number": true,
+        "persistent-workspaces": {
+            "*": [1, 2, 3]
+        }
+    },
+
+    // Отображение текущей раскладки клавиатуры
+    "hyprland/language": {
+        "format": "󰌌  {}",
+        "format-en": "US",
+        "format-ru": "RU"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟   Mute",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip": false
+    },
+
+    "custom/sys_hub": {
+        "exec": "$HOME/.config/waybar/scripts/sys_hub.sh",
+        "return-type": "json",
+        "interval": 3,
+        "tooltip": true,
+        "escape": false
+    },
+
+    "clock": {
+        "locale": "ru_RU.UTF-8",
+        "interval": 5,
+        "format": "<span size='large'><b>{0:L%H:%M}</b></span>  {0:L%a, %d %b}",
+        "tooltip": true,
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#bde7b8'><b>{}</b></span>",
+                "weekdays": "<span color='#94b790'><b>{}</b></span>",
+                "days": "<span color='#edf6eb'>{}</span>",
+                "today": "<span background='#88cb7e' color='#0c220b'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    "bluetooth": {
+        "format": "󰂯", // Обычный значок Bluetooth
+        "format-disabled": "󰂲", // Выключенный Bluetooth
+        "format-connected": "󰂯 {num_connections}", // Тот же значок + количество устройств
+        "tooltip": true,
+        "tooltip-format": "Bluetooth: Включен\nАдаптер: {controller_alias}",
+        "tooltip-format-disabled": "Bluetooth: Выключен",
+        "tooltip-format-connected": "Bluetooth: Подключено ({num_connections})\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "• {device_alias}",
+        "on-click-right": "bluetoothctl power $(bluetoothctl show | grep -q 'Powered: yes' && echo 'off' || echo 'on')"
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}   {percent}%",
+        "format-icons": ["󰛩", "󰛪", "󰛨"], // Плавная смена от тусклого солнца к яркому
+        "on-scroll-up": "brightnessctl set 1%+",
+        "on-scroll-down": "brightnessctl set 1%-",
+        "tooltip": false
+    }
+}
