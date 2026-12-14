@@ -181,6 +181,7 @@ hl.bind("ALT + Q", hl.dsp.window.close())
 
 -- Запуск приложений
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprctl switchxkblayout all 0; exec hyprlock"))
 
 -- Управление состояниями окон
 hl.bind("ALT + backslash", hl.dsp.window.float({ action = "toggle" }))

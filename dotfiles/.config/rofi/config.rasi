@@ -1,8 +1,9 @@
 /***** Матовое стекло *****/
 configuration {
-    modi:                       "drun";
+    modi:                       "drun,power-profile:~/.config/rofi/power-profile.sh";
     show-icons:                 true;
     display-drun:               "󰀻 Приложения";
+    display-power-profile:      " Питание";
     drun-display-format:        "{name}";
     window-format:              "{w} · {c}";
 }

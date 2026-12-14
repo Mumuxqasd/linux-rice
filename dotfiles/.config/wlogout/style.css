@@ -1,0 +1,58 @@
+* {
+	background-image: none;
+	box-shadow: none;
+}
+
+window {
+	background: rgba(27, 27, 27, 0.72);
+}
+
+button {
+    border-radius: 36px;
+    color: transparent;
+	background-color:transparent;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 20%;
+	margin: 19px;
+	border-radius: 36px;
+}
+
+button:focus,
+button:active {
+    box-shadow: none;
+    outline: none;
+    border: none;
+    background-color: transparent;
+}
+
+button:hover{
+	border-radius: 36px;
+	background-color: rgba(68, 255, 0, 0.082);
+	background-size: 25%;
+
+}
+
+#lock {
+    background-image: image(url("icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("icons/pause.png"));
+}
+
+#hibernate {
+    background-image: image(url("icons/hibrid.png"));
+}
+
+#shutdown {
+    background-image: image(url("icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("icons/reboot.png"));
+}
